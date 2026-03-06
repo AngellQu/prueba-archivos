@@ -1,13 +1,13 @@
-Solución prueba
+# Solución prueba
 
 ## Lenguaje y bibliotecas usadas
 
-Python 3.12.12
-SQLAlchemy
-cryptography 
-pymysql 
-pandas
-openpyxl
+Python 3.12.12,
+SQLAlchemy,
+cryptography, 
+pymysql,
+pandas,
+openpyxl,
 python-dotenv
 
 ## Estrategia de implementación
@@ -19,28 +19,28 @@ Para la implementación se utilizó una base de datos MySQL dockerizada, en la c
 
 A continuación se detalla el procedimiento completo para configurar el entorno y ejecutar la solución, desde la preparación de la base de datos con Docker hasta la obtención de los resultados.
 
-### Requisitos previos
+## Requisitos previos
 
-- **Docker** instalado y en funcionamiento (versión 20.10 o superior).
+- **Docker** instalado y en funcionamiento (versión 29 o superior).
 - **Python 3.12.12** instalado en el sistema (recomendado usar `pyenv` o el instalador oficial).
 - **Git** para clonar el repositorio (opcional, si se parte del código fuente).
 
-### 1. Configuración de la base de datos con Docker
+## 1. Configuración de la base de datos con Docker
 
 Primero, se debe crear una red Docker para la comunicación entre contenedores (aunque en este caso solo usaremos un contenedor, es una buena práctica) y un volumen persistente para los datos de MySQL.
 
-# Crear la red Docker (si no existe)
+## Crear la red Docker (si no existe)
 docker network create mi-red
 
 
-# Crear un volumen Docker(si no existe)
+## Crear un volumen Docker(si no existe)
 docker volume create mysql_data
 
 
-# Descargar la última imagen de MySQL (opcional, si no se tiene)
+## Descargar la última imagen de MySQL (opcional, si no se tiene)
 docker pull mysql:latest
 
-# Levantar el contenedor
+## Levantar el contenedor
 docker run -d --name mysql-db \
   --network mi-red \
   -e MYSQL_ROOT_PASSWORD=root123 \
@@ -50,23 +50,26 @@ docker run -d --name mysql-db \
   -p 3306:3306 \
   -v mysql_data:/var/lib/mysql \
      mysql:latest
+
 Una vez ejecutado, la base de datos estará accesible en localhost:3306 con las credenciales especificadas.
 para validar que el contenedor está corriendo ejecuta el comando: docker ps
 
 ## 2. Preparación del entorno Python.
 Se recomienda utilizar un entorno virtual para aislar las dependencias. Asegúrese de tener Python 3.12.12 instalado.
-# Clonar el repositorio (si no se tiene localmente)
+
+## Clonar el repositorio (si no se tiene localmente)
 
 git clone <URL_DEL_REPOSITORIO>
+
 cd <NOMBRE_DEL_REPOSITORIO>
 
-# Crear un entorno virtual
+## Crear un entorno virtual
 python3.12 -m venv entorno-test
 
-# Activar el entorno virtual (Linux/macOS)
+## Activar el entorno virtual (Linux/macOS)
 source entorno-test/bin/activate
 
-# En Windows (PowerShell)
+## En Windows (PowerShell)
 .\entorno-test\Scripts\Activate.ps1
 
 ## 3. Instalación de dependencias
@@ -82,21 +85,15 @@ openpyxl==3.1.2 – Escritura de archivos Excel.
 python-dotenv==1.0.1 – Manejo de variables de entorno (opcional).
 
 ##  Estructura de archivos
-prueba/
-├── data/
-│   ├── Asignacion.xlsx
-│   ├── Demograficos.xlsx
-│   ├── PAGOS_AFPNET.xlsx
-│   ├── sabana_final.csv
-│   ├── DATOS_ADICIONALES_REP_LEGAL_INTELIBPO.xlsx
-│   ├── Empresas.csv
-│   └── ZONA_GEOGRAFICA_Y_ACTIVIDAD_ECONOMICA.csv
-├── src/
-│   ├── db_connector.py
-│   ├── db_loader.py
-│   └── main.py
-├── requirements.txt
-└── README.md
+prueba/data/Asignacion.xlsx, Demograficos.xlsx, PAGOS_AFPNET.xlsx, sabana_final.csv, DATOS_ADICIONALES_REP_LEGAL_INTELIBPO.xlsx, Empresas.csv, ZONA_GEOGRAFICA_Y_ACTIVIDAD_ECONOMICA.csv
+
+prueba/src/db_connector.py, db_loader.py, main.py
+
+prueba/requirements.txt
+
+prueba/README.md
+
+prueba/.env
 
 ## 4. Ejecución del script
 Con el entorno virtual activado y la base de datos en funcionamiento, ejecuta el script principal:
