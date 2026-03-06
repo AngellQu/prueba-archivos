@@ -111,9 +111,11 @@ Exportar el resultado completo a ../data/sabana_final_resultado.xlsx
 ##  Resultados esperados
 Al finalizar, en la carpeta data/ encontrará un  archivo llamado sabana_final_resultado.xlsx con el resultado de 500 filas y 31 columnas, cumpliendo con la estructura solicitada.
 
-Notas adicionales
+## Notas adicionales
 Si se desea cambiar las credenciales de la base de datos, modifica la cadena de conexión en db_connector.py (o utiliza un archivo .env con python-dotenv).
+
 Para detener el contenedor MySQL una vez finalizado: docker stop mysql-db.
+
 Para reiniciarlo más tarde: docker start mysql-db.
 
 ## Análisis y Retrospectiva
